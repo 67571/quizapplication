@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz Results</title>
+  <style>
+    .correct { color: green; }
+    .wrong { color: red; }
+    body{
+      background-color: rgb(244, 230, 247);
+    }
+    .h1{
+      color: rgb(60, 17, 104);
+    }
+  </style>
+</head>
+<body>
+  <h1 class="h1">Quiz Results</h1>
+  <div id="result"></div>
+
+  <script>
+    const scoreData = JSON.parse(localStorage.getItem("quizResult"));
+
+    if (scoreData) {
+      let html = `<p>You scored <b>${scoreData.score}/${scoreData.total}</b></p>`;
+
+      scoreData.answers.forEach((ans, index) => {
+        let isCorrect = ans.user === ans.correct;
+        html += `<p>
+          Q${index + 1}: ${ans.question}<br>
+          Your Answer: <b class="${isCorrect ? 'correct' : 'wrong'}">${ans.user}</b><br>
+          Correct Answer: <b>${ans.correct}</b>
+        </p>`;
+      });
+
+      document.getElementById("result").innerHTML = html;
+    } else {
+      document.getElementById("result").innerHTML = "<p>No results found. Please take the quiz first.</p>";
+    }
+  </script>
+</body>
+</html>

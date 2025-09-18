@@ -1,0 +1,9 @@
+body{
+    background-color: rgb(226, 204, 247);
+    text-align: center;
+    margin: auto;
+}
+.navbar{
+    background-color: rgb(92, 20, 110);
+    color: antiquewhite;
+}
